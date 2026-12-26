@@ -1,0 +1,23 @@
+we import the APIRouter from fast api 
+
+we set up the router with prefix "/api/bots" to access the endpoint
+with the tag to show what is this endpoint for "bots"
+
+we create an GET route and the response model is the shape of the 
+data that we will return 
+
+Inside the function, we call get_settings() to retrieve the application settings that were configured in config.py.
+The get_settings() function reads the environment variables, checks that the required variables exist, and creates the Bot objects using the values from the environment variables.
+It then returns a Settings object containing the Chatbase API key, Chatbase URL and a dictionary of configured bots.
+We use .bots.values() to access all the Bot objects stored inside the bots dictionary.
+
+We then loop through each bot and create a BotOut object, setting:
+
+id to the bot's own ID.
+
+name to the bot's own name.
+
+greeting to the bot's own greeting.
+
+Finally, we return a list of these BotOut objects, which FastAPI validates against 
+the response model and converts into JSON for the client.

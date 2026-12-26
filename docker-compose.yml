@@ -1,0 +1,8 @@
+
+services:
+  backend:
+    build: ./backend            # uses backend/Dockerfile
+    env_file: ./backend/.env    # your Chatbase key and bot IDs, passed in at start, never baked into the image
+    ports:
+      - "8000:8000"             # http://localhost:8000 on your machine -> port 8000 in the container
+    restart: unless-stopped     # come back up after a crash or a reboot

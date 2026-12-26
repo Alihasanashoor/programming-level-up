@@ -1,0 +1,18 @@
+we have a dir of required vars that the app should not start if any of them is missing 
+
+we created two dataclass (dataclass whose attributes cannot be changed after the object is created.) 
+for the bots to have the name and id and the chatbot id to get the bot 
+and we create for settings to take the api key and url the the bots 
+
+these should not changed 
+
+before the setting function have a lru_cache becues we need to read the env onece 
+
+the setting function return dataclass 'Settings'
+
+the settings start by taking the env from the env file or git secrets(later we will docker the app so the keys should be in the continer)
+and check if env have all the required vars if not we stoped the app 
+
+we save the bots in a dir called 'bots' 
+we set the Settings then return the Settings with the api_key and url and the Bots.
+

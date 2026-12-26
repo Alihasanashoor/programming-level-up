@@ -1,0 +1,27 @@
+we create  retrieves a logger associated with the current module. from logging to see what is the app is doing
+
+we create a class TutorUnavailable to return a frindely error message 
+
+we create a function to send a message to the bot
+
+we set up the setting Api key, url (config_notes.txt where we talked about it)
+
+we send a post to the chatbase_url 
+witht Authorization bearer and the api key
+we send the message as json with the bot id and strem fasle due Wait until the complete response is generated, then receive it.
+
+and we return the bot response as text or if there is nothing we return "No response from the tutor."
+
+if there is and error show in the log and print the frindely error message we created
+
+
+
+--------------
+
+raise TutorUnavailable from error
+
+This raises our custom exception while preserving the original error as its cause.
+
+ Why create TutorUnavailable instead of just returning an error string?
+
+Because exceptions allow the router to handle failures separately from successful responses.
